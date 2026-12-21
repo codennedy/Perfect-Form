@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Perfect Form | Fitness And Training</title>
+        <style>
+        :root {
+          --bg-main: #0f1115;
+          --bg-surface: #181b20;
+          --bg-surface-hover: #20242c;
+          --accent-primary: #ff5722;
+          --accent-hover: #e64a19;
+          --accent-glow: rgba(255, 87, 34, 0.25);
+          --text-primary: #f8fafc;
+          --text-secondary: #94a3b8;
+          --border-subtle: #2a2f3a;
+          --radius-md: 8px;
+          --radius-lg: 14px;
+          --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.5);}
+            
+            *,
+        *::before,
+        *::after {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          background-color: var(--bg-main);
+          color: var(--text-primary);
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+          line-height: 1.6;
+          -webkit-font-smoothing: antialiased;
+          min-height: 100vh;
+        }
+        
+        /* Sticky Header and Navigation */
+        
+         header {
+          position: sticky;
+          top: 0;
+          z-index: 100;
+          background-color: rgba(15, 17, 21, 0.88);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border-bottom: 1px solid var(--border-subtle);
+          padding: 1rem 5%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+        
+            .logo {
+          font-size: 1.45rem;
+          font-weight: 900;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          color: var(--text-primary);
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          transition: color var(--transition-fast);
+        }
+
+        .logo::before {
+          content: "";
+          display: inline-block;
+          width: 10px;
+          height: 24px;
+          background-color: var(--accent-primary);
+          border-radius: 2px;
+          transform: skewX(-15deg);
+        }
+
+        .logo:hover {
+          color: var(--accent-primary);
+        }
+            
+         nav {
+          display: flex;
+          gap: 0.5rem;
+          flex-wrap: wrap;
+        }
+
+        .nav-btn {
+          background: transparent;
+          color: var(--text-secondary);
+          border: 1px solid transparent;
+          padding: 0.55rem 1.1rem;
+          font-size: 0.95rem;
+          font-weight: 600;
+          border-radius: var(--radius-md);
+          cursor: pointer;
+          transition: all var(--transition-fast);
+        }
+
+        .nav-btn:hover {
+          color: var(--text-primary);
+          background-color: var(--bg-surface);
+        }
+        
+         .nav-btn.active {
+          background-color: var(--accent-primary);
+          color: #ffffff;
+          box-shadow: 0 4px 14px var(--accent-glow);
+        }
+
+            /* Main Container and Tab Transitions */
+            
+        main {
+          max-width: 1140px;
+          margin: 2.5rem auto 4rem;
+          padding: 0 1.5rem;
+        }
+
+        .page-section {
+          display: none;
+          animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-section.active {
+          display: block;
+        }
+
+        @keyframes slideUpFade {
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+            
+        /* Home Section */
+        .hero {
+          position: relative;
+          background: radial-gradient(circle at top right, #261b18 0%, var(--bg-surface) 60%);
+          border: 1px solid var(--border-subtle);
+          border-left: 5px solid var(--accent-primary);
+          border-radius: var(--radius-lg);
+          padding: 4.5rem 2.5rem;
+          margin-bottom: 2rem;
+          box-shadow: var(--shadow-card);
+        }
+
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: center;
+            }
+            
+        .hero-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            }
+            
+        .hero h1 {
+          font-size: clamp(2.2rem, 5vw, 3.4rem);
+          font-weight: 800;
+          line-height: 1.15;
+          letter-spacing: -0.5px;
+          margin-bottom: 1rem;
+          text-transform: uppercase;
+        }
+
+        .hero p {
+          font-size: 1.15rem;
+          color: var(--text-secondary);
+          max-width: 580px;
+        }
+    
+        .highlight-box {
+          background-color: var(--bg-surface);
+          border: 1px solid var(--border-subtle);
+          border-radius: var(--radius-lg);
+          padding: 2rem;
+          margin-bottom: 1.25rem;
+          transition: transform var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .highlight-box:hover {
+          transform: translateY(-3px);
+          border-color: rgba(255, 87, 34, 0.5);
+        }
+
+        .highlight-box h3 {
+          color: var(--accent-primary);
+          font-size: 1.3rem;
+          font-weight: 700;
+          margin-bottom: 0.5rem;
+          letter-spacing: 0.3px;
+        }
+            
+        .highlight-box p {
+        color: var(--text-secondary);
+        }
+        
+    /* Services and Pricing Grid */ 
+    h2 {
+          text-align: center;
+          font-size: clamp(1.8rem, 4vw, 2.5rem);
+          font-weight: 800;
+          letter-spacing: -0.5px;
+          margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+          text-align: center;
+          color: var(--text-secondary);
+          max-width: 600px;
+          margin: 0 auto 3rem;
+          font-size: 1.05rem;
+        }
+
+        .services-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 1.75rem;
+          align-items: stretch;
+        }
+        
+    .service-card {
+          background-color: var(--bg-surface);
+          border: 1px solid var(--border-subtle);
+          border-radius: var(--radius-lg);
+          padding: 2.25rem 2rem;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          box-shadow: var(--shadow-card);
+          transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .service-card:hover {
+          transform: translateY(-6px);
+          border-color: var(--accent-primary);
+          box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.7);
+        }
+
+        .service-card:nth-child(2) {
+          border-color: rgba(255, 87, 34, 0.6);
+          background: linear-gradient(180deg, #1f1c1d 0%, var(--bg-surface) 100%);
+        }
+
+        .service-card h3 {
+          font-size: 1.35rem;
+          font-weight: 700;
+          margin-bottom: 0.75rem;
+        }
+            
+        .price {
+          font-size: 2.25rem;
+          font-weight: 900;
+          color: var(--accent-primary);
+          margin-bottom: 1.5rem;
+          padding-bottom: 1.25rem;
+          border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .service-card ul {
+          list-style: none;
+          margin-bottom: 2.25rem;
+        }
+
+        .service-card ul li {
+          position: relative;
+          padding-left: 1.5rem;
+          margin-bottom: 0.85rem;
+          color: var(--text-secondary);
+          font-size: 0.98rem;
+        }
+            
+        .service-card ul li::before {
+          content: "✓";
+          position: absolute;
+          left: 0;
+          color: var(--accent-primary);
+          font-weight: 900;
+        }
+            
+        /* Buttons and Contact Form */
+        
+ .btn {
+          width: 100%;
+          padding: 0.95rem 1.5rem;
+          background-color: var(--accent-primary);
+          color: #ffffff;
+          border: none;
+          border-radius: var(--radius-md);
+          font-size: 1rem;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          cursor: pointer;
+          transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .btn:hover {
+          background-color: var(--accent-hover);
+          box-shadow: 0 6px 18px var(--accent-glow);
+        }
+            
+        .btn:active {
+          transform: scale(0.98);
+        }
+
+        form {
+          background-color: var(--bg-surface);
+          border: 1px solid var(--border-subtle);
+          border-radius: var(--radius-lg);
+          padding: 2.5rem;
+          max-width: 560px;
+          margin: 0 auto;
+          box-shadow: var(--shadow-card);
+        }
+
+        input,
+        textarea {
+          width: 100%;
+          padding: 0.95rem 1rem;
+          margin-bottom: 1.15rem;
+          background-color: var(--bg-main);
+          border: 1px solid var(--border-subtle);
+          border-radius: var(--radius-md);
+          color: var(--text-primary);
+          font-family: inherit;
+          font-size: 1rem;
+          transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+            
+        input::placeholder,
+        textarea::placeholder {
+          color: #64748b;
+        }
+        
+        /* Responsive Mobile Adjustments */
+         @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem 1.5rem;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-btn {
+                flex: 1 1 auto;
+                text-align: center;
+                padding: 0.5rem 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+
+            form {
+                padding: 1.75rem 1.25rem;
+            }
+        }
+        
+        
+        
+        
+        </style>
+        <!-- CSS Variables -->
+        
+        <link rel="stylesheet" href="styles.css" />
+        <script src="script.js"></script>
+    </head>
+    <body>
+        
+        <!-- Header & Navigation -->
+    <header>
+        <div class="logo" onclick="window.location.href='index.html'"> perfect form</div> 
+        <nav>
+        <button class="nav-btn active" onclick="window.location.href='index.html'">Home</button>
+        <button class="nav-btn" onclick="window.location.href='services.html'">Services &amp; Plans</button>
+        <button class="nav-btn" onclick="window.location.href='about.html'">About Us</button>
+        <button class="nav-btn" onclick="window.location.href='contact.html'">Contact &amp; Location</button>
+        </nav>
+    </header>
+        
+    <main>
+    <!-- Home Page -->
+        <section id="home" class="page-section active">
+    <div class="hero hero-split" style="position: relative; width: 100%; overflow: hidden;">
+        
+        <!-- Header Image -->
+        <img src="images/womanstretching.png" alt="Woman Stretching" class="hero-img" style="width: 100%; height: 60vh; min-height: 300px; max-height: 550px; object-fit: cover; object-position: center; display: block;">
+        
+        <!-- Header Text -->
+        <div style="padding: 24px 16px; text-align: center;">
+            <h1>TRAIN BETTER every Day</h1>
+            <p>Train on your schedule with secure keycard entry any time of day or night.</p>
+        </div>
+
+    </div>
+    
+<div class="highlight-box">
+  
+    <h3>1:1 Personal Training From Certified Coaches</h3>
+ <p>Work with experienced trainers dedicated to proper form and measurable results.</p>
+    <!-- Single-line container for all 5 rounded square photos -->
+    <div style="display: flex; gap: 16px; margin-top: 20px; width: 100%;">
+        <img src="images/images-2.png" alt="Gym Coach" class="added-photo" style="flex: 1; min-width: 0; aspect-ratio: 1 / 1; border-radius: 16px; object-fit: cover; object-position: top;">
+        <img src="images/istockphoto-2148308262-612x612.png" alt="Gym Coach" class="added-photo" style="flex: 1; min-width: 0; aspect-ratio: 1 / 1; border-radius: 16px; object-fit: cover; object-position: top;">
+        <img src="images/istockphoto-1475273176-612x612.png" alt="Gym Coach" class="added-photo" style="flex: 1; min-width: 0; aspect-ratio: 1 / 1; border-radius: 16px; object-fit: cover; object-position: top;">
+        <img src="https://images.unsplash.com/photo-1704223523169-52feeed90365?ixid=M3w3Nzk0OTl8MHwxfHNlYXJjaHw3fHx0cmFpbmVyfGVufDF8fHx8MTc5Nzg4ODUzMnww&amp;ixlib=rb-4.1.0&amp;w=1080&amp;q=80&amp;fit=max&amp;fm=jpg&amp;cs=tinysrgb" alt="Gym Coach" class="added-photo" style="flex: 1; min-width: 0; aspect-ratio: 1 / 1; border-radius: 16px; object-fit: cover; object-position: top;">
+        <img src="images/images-1.png" alt="Gym Coach" class="added-photo" style="flex: 1; min-width: 0; aspect-ratio: 1 / 1; border-radius: 16px; object-fit: cover; object-position: top;">
+    
+  </div>
+
+
+</div>
+
+
+
+
+    <div class="highlight-box">
+      <h3>Modern Equipment</h3>
+      <p>Top-tier squat racks, free weights, turf track, and recovery amenities.</p>
+    </div>
+
+    <div class="highlight-box">
+      <h3>Convenient Location And Hours</h3>
+      <p>A short commute from home or work, ample parking, and 24/7 access remove the biggest daily barriers to staying consistent.</p>
+    </div>
+
+    <div class="highlight-box">
+      <h3>Spotless Cleanliness And Maintenance</h3>
+      <p>Sanitized locker rooms, fresh towels, well-stocked wipes, and broken machines that get repaired within days rather than months.</p>
+    </div>
+
+</section>
+        
+        <!-- Menu and Services -->
+        <section id="services" class="page-section">
+        <h2>Services And Memberships</h2>
+        <p class="section-subtitle">Choose a training option or membership tier that fits your fitness goals.</p>
+            
+        <div class="services-grid">
+            <div class="service-card">
+            <div> 
+                
+            <h3>Open Gym Access</h3>
+            <div class="price">$49 /month</div>
+            <ul>
+                <li>24/7 full facility access</li>
+                <li>Free weights and cardio deck</li>
+                <li>Locker room and shower access</li>
+                <li>1 complimentary fitness assessment</li>
+                </ul>
+                </div>
+            <button class="btn" onclick="showPage('contact', document.querySelectorAll('.nav-btn')[3])">Get Started</button>
+            </div>
+            
+            <div class="service-card">
+            <div>
+                <h3>Unlimited Group Classes</h3>
+                <div class="price">$99 /month</div>
+                <ul>
+                <li>Everything in Open Gym</li>
+                <li>Daily HITT, Strength and Mobility Classes</li>
+                <li>Heart-rate and Progress Tracking</li>
+                <li>Community Accountability Challenges</li>
+                </ul>
+            </div>
+            <button class="btn" onclick="showPage('contact', document.querySelectorAll('.nav-btn')[3])">Join Classes</button>
+            </div>
+        </div>
+    </section>
+        
+    <!-- About Us -->
+        <section id="about" class="page-section">
+        <h2>About Fitness Potential</h2>
+            <p class="section-subtitle">Built for lifters, beginners, and athletes looking for intense training environment.</p>
+        <div class="highlight-box">
+            <h3>Our Mission</h3>
+            <p>We cobine 24/7 accessibility with expert coaching so you never have to choose between convenience and real guidance.</p>
+            </div>
+        </section>
+            
+        <!-- Contact and Location -->
+        <section id="contact" class="page-section">
+        <h2>Contact And Location</h2>
+        <p class="section-subtitle">Stop by for a tour or send us a message to claim your free fitness assessment.</p>
+        <form>
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <textarea rows="4" placeholder="Which plan are you interested in?"></textarea>
+            <button type="submit" class="btn">Send Message</button>
+            </form>
+        </section>
+          
+        
+    </main>
+    </body>
+</html>
